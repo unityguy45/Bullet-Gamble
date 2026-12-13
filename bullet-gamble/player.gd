@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 const EXPLOSION_TEXTURE = preload("res://Asssets/explosion_hit.png")
+const HEART_PICKUP = preload("res://heart_pickup.tscn")
 
 const SPEED = 50.0
 const JUMP_VELOCITY = 20.0
@@ -146,6 +147,18 @@ var invincible_timer := 0.0
 var dead := false
 var damage_flash: ColorRect
 var hitmarker_tween: Tween
+
+@export var heart_drop_chance := 0.05
+@export var bullet_time_scale := 0.3
+@export var bullet_time_base := 3.0
+@export var bullet_time_per_extra := 1.0
+@export var bullet_time_fade := 0.35
+
+var bullet_time_left := 0.0
+var in_bullet_time := false
+var bw_rect: ColorRect
+var bw_material: ShaderMaterial
+var bullet_time_tween: Tween
 var slow_multiplier := 1.0
 var slow_timer := 0.0
 
@@ -253,7 +266,7 @@ func spawn_laser(start: Vector3, end: Vector3, color: Color, width_scale: float)
 	b.position = Vector3(0, 0, -length / 2.0)
 	laser.add_child(b)
 
-	var tween := laser.create_tween().set_parallel(true)
+	var tween := laser.create_tween().set_ignore_time_scale(true).set_parallel(true)
 	tween.tween_property(laser, "scale", Vector3(0.1, 0.1, 1.0), laser_time)
 	tween.tween_property(mat, "albedo_color:a", 0.0, laser_time)
 	tween.chain().tween_callback(laser.queue_free)
@@ -264,6 +277,14 @@ func damage_target(target: Node, amount: int) -> void:
 		target.take_damage(amount)
 		var killed: bool = "health" in target and int(target.get("health")) <= 0
 		show_hitmarker(killed)
+		if killed and target is Node3D and randf() < heart_drop_chance:
+			drop_heart((target as Node3D).global_position)
+
+
+func drop_heart(pos: Vector3) -> void:
+	var heart := HEART_PICKUP.instantiate() as Node3D
+	get_tree().current_scene.add_child.call_deferred(heart)
+	heart.set_deferred("global_position", pos)
 
 
 func show_hitmarker(killed: bool) -> void:
@@ -273,7 +294,7 @@ func show_hitmarker(killed: bool) -> void:
 		hitmarker_tween.kill()
 	hitmarker.modulate = Color(1, 0.3, 0.3, 1) if killed else Color(1, 1, 1, 1)
 	hitmarker.scale = Vector2.ONE * (1.7 if killed else 1.35)
-	hitmarker_tween = create_tween().set_parallel(true)
+	hitmarker_tween = create_tween().set_ignore_time_scale(true).set_parallel(true)
 	hitmarker_tween.tween_property(hitmarker, "scale", Vector2.ONE, 0.1)
 	hitmarker_tween.tween_property(hitmarker, "modulate:a", 0.0, 0.22).set_delay(0.08 if not killed else 0.18)
 
@@ -443,13 +464,13 @@ func reload() -> void:
 	reloading = true
 
 	spin_angle = 0.0
-	var spin := create_tween()
+	var spin := create_tween().set_ignore_time_scale(true)
 	spin.tween_property(self, "spin_angle", TAU * spin_turns, reload_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	var step := reload_time / float(max_ammo - ammo)
 
 	while ammo < max_ammo:
-		await get_tree().create_timer(step).timeout
+		await get_tree().create_timer(step, true, false, true).timeout
 		chambers[ammo] = roll_bullet()
 		ammo += 1
 		update_ammo()
@@ -459,6 +480,52 @@ func reload() -> void:
 
 	spin_angle = 0.0
 	reloading = false
+	check_bullet_time()
+
+
+func longest_run() -> int:
+	var best := 1
+	var run := 1
+	for i in range(1, chambers.size()):
+		if chambers[i] == chambers[i - 1]:
+			run += 1
+			best = maxi(best, run)
+		else:
+			run = 1
+	return best
+
+
+func check_bullet_time() -> void:
+	var run := longest_run()
+	if run >= 3:
+		start_bullet_time(bullet_time_base + (run - 3) * bullet_time_per_extra)
+
+
+func start_bullet_time(duration: float) -> void:
+	bullet_time_left = maxf(bullet_time_left, duration)
+	if in_bullet_time:
+		return
+	in_bullet_time = true
+	fade_bullet_time(bullet_time_scale, 1.0)
+
+
+func end_bullet_time() -> void:
+	in_bullet_time = false
+	bullet_time_left = 0.0
+	fade_bullet_time(1.0, 0.0)
+
+
+func fade_bullet_time(target_scale: float, target_gray: float) -> void:
+	if bullet_time_tween:
+		bullet_time_tween.kill()
+	if bw_rect and target_gray > 0.0:
+		bw_rect.visible = true
+	bullet_time_tween = create_tween().set_ignore_time_scale(true).set_parallel(true)
+	bullet_time_tween.tween_property(Engine, "time_scale", target_scale, bullet_time_fade)
+	if bw_material:
+		bullet_time_tween.tween_property(bw_material, "shader_parameter/amount", target_gray, bullet_time_fade)
+	if bw_rect and target_gray <= 0.0:
+		bullet_time_tween.chain().tween_callback(func() -> void: bw_rect.visible = false)
 
 
 func build_ammo_icons() -> void:
@@ -511,7 +578,7 @@ func muzzle_flash(pos: Vector3) -> void:
 	flash.global_position = pos
 	flash.scale = Vector3.ONE * randf_range(0.8, 1.2)
 
-	await get_tree().create_timer(flash_time).timeout
+	await get_tree().create_timer(flash_time, true, false, true).timeout
 	flash.queue_free()
 
 
@@ -736,6 +803,7 @@ func update_health_bar() -> void:
 
 func die() -> void:
 	dead = true
+	Engine.time_scale = 1.0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if damage_flash:
 		damage_flash.color = Color(0.4, 0.0, 0.0, 0.6)
@@ -743,7 +811,12 @@ func die() -> void:
 	get_tree().reload_current_scene()
 
 
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
 func _ready() -> void:
+	Engine.time_scale = 1.0
 	health = max_health
 	if health_bar:
 		health_bar.max_value = max_health
@@ -756,6 +829,19 @@ func _ready() -> void:
 		damage_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 		layer.add_child(damage_flash)
 		layer.move_child(damage_flash, 0)
+
+		var shader := Shader.new()
+		shader.code = "shader_type canvas_item;\nuniform sampler2D screen_tex : hint_screen_texture, filter_linear;\nuniform float amount = 0.0;\nvoid fragment() {\n\tvec3 c = texture(screen_tex, SCREEN_UV).rgb;\n\tfloat g = dot(c, vec3(0.299, 0.587, 0.114));\n\tCOLOR = vec4(mix(c, vec3(g), amount), 1.0);\n}\n"
+		bw_material = ShaderMaterial.new()
+		bw_material.shader = shader
+		bw_material.set_shader_parameter("amount", 0.0)
+		bw_rect = ColorRect.new()
+		bw_rect.material = bw_material
+		bw_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bw_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bw_rect.visible = false
+		layer.add_child(bw_rect)
+		layer.move_child(bw_rect, 0)
 
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -794,6 +880,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var real_delta := delta / maxf(Engine.time_scale, 0.01)
+	if in_bullet_time:
+		bullet_time_left -= real_delta
+		if bullet_time_left <= 0.0:
+			end_bullet_time()
 	invincible_timer = maxf(invincible_timer - delta, 0.0)
 	slow_timer = maxf(slow_timer - delta, 0.0)
 	if slow_timer <= 0.0:
@@ -816,7 +907,7 @@ func _process(delta: float) -> void:
 	if stamina_bar:
 		stamina_bar.value = stamina
 
-	recoil = lerp(recoil, 0.0, recoil_return * delta)
+	recoil = lerp(recoil, 0.0, recoil_return * real_delta)
 
 	var pos := gun_rest_pos + Vector3(
 		0,

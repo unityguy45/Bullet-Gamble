@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://heart_pickup.gd" id="1_heart"]
+[ext_resource type="Texture2D" path="res://Asssets/heart.png" id="2_heart"]
+
+[sub_resource type="SphereShape3D" id="Sphere_heart"]
+radius = 1.2
+
+[node name="HeartPickup" type="Area3D"]
+script = ExtResource("1_heart")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+pixel_size = 0.08
+billboard = 1
+shaded = false
+texture_filter = 0
+texture = ExtResource("2_heart")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Sphere_heart")

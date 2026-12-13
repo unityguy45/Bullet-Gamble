@@ -6,6 +6,7 @@ extends Node3D
 @export var min_interval := 0.3
 @export var double_every := 10.0
 @export var max_enemies := 25
+@export var cap_duration := 90.0
 @export var spawn_radius := 6.0
 @export var min_player_distance := 15.0
 
@@ -29,7 +30,7 @@ func _process(delta: float) -> void:
 func try_spawn() -> void:
 	if enemy_scenes.is_empty():
 		return
-	if get_tree().get_nodes_in_group("enemy").size() >= max_enemies:
+	if elapsed < cap_duration and get_tree().get_nodes_in_group("enemy").size() >= max_enemies:
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player and player.global_position.distance_to(global_position) < min_player_distance:
