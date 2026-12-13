@@ -2,7 +2,6 @@ extends CharacterBody3D
 
 const EXPLOSION_TEXTURE = preload("res://Asssets/explosion_hit.png")
 const HEART_PICKUP = preload("res://heart_pickup.tscn")
-const COCK_SOUND = preload("res://Asssets/revolver_cock.wav")
 
 const SPEED = 50.0
 const JUMP_VELOCITY = 20.0
@@ -148,9 +147,7 @@ var invincible_timer := 0.0
 var dead := false
 var damage_flash: ColorRect
 var hitmarker_tween: Tween
-var cock_player: AudioStreamPlayer
 
-@export var cock_volume := 0.0
 
 @export var heart_drop_chance := 0.05
 @export var bullet_time_scale := 0.3
@@ -213,7 +210,6 @@ func shoot() -> void:
 		BulletType.CURSED:
 			if randf() < cursed_misfire_chance:
 				recoil = 2.0
-				cock_player.play()
 				spin_angle = 0.0
 				var jam := create_tween()
 				jam.tween_property(self, "spin_angle", -TAU, 0.35)
@@ -485,7 +481,6 @@ func reload() -> void:
 
 	spin_angle = 0.0
 	reloading = false
-	cock_player.play()
 	check_bullet_time()
 
 
@@ -823,10 +818,6 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	Engine.time_scale = 1.0
-	cock_player = AudioStreamPlayer.new()
-	cock_player.stream = COCK_SOUND
-	cock_player.volume_db = cock_volume
-	add_child(cock_player)
 	health = max_health
 	if health_bar:
 		health_bar.max_value = max_health
