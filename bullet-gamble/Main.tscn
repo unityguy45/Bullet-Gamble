@@ -22,6 +22,34 @@
 [ext_resource type="Script" path="res://enemy_spawner.gd" id="25_spawn"]
 [ext_resource type="PackedScene" path="res://ghost.tscn" id="26_ghost"]
 
+[sub_resource type="AtlasTexture" id="Atlas_bullet"]
+atlas = ExtResource("4_lgr22")
+region = Rect2(29, 28, 6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_empty"]
+atlas = ExtResource("5_trn2v")
+region = Rect2(29, 28, 6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosive"]
+atlas = ExtResource("6_c6i3y")
+region = Rect2(29, 28, 6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_shock"]
+atlas = ExtResource("7_c2ibq")
+region = Rect2(29, 28, 6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_cursed"]
+atlas = ExtResource("8_j4qnp")
+region = Rect2(29, 28, 6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_ricochet"]
+atlas = ExtResource("9_fpfj3")
+region = Rect2(29, 28, 6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_box"]
+atlas = ExtResource("7_03owx")
+region = Rect2(3, 9, 60, 37)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_glv2v"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -100,12 +128,13 @@ laser_time = 0.095
 flash_texture = ExtResource("3_cm0pq")
 flash_time = 0.1
 recoil_tilt = 0.395
-bullet = ExtResource("4_lgr22")
-bullet_empty = ExtResource("5_trn2v")
-bullet_explosive = ExtResource("6_c6i3y")
-bullet_shock = ExtResource("7_c2ibq")
-bullet_cursed = ExtResource("8_j4qnp")
-bullet_ricochet = ExtResource("9_fpfj3")
+bullet = SubResource("Atlas_bullet")
+bullet_empty = SubResource("Atlas_empty")
+bullet_icon_size = Vector2(30, 40)
+bullet_explosive = SubResource("Atlas_explosive")
+bullet_shock = SubResource("Atlas_shock")
+bullet_cursed = SubResource("Atlas_cursed")
+bullet_ricochet = SubResource("Atlas_ricochet")
 stamina_regen = 0.5
 ground_speed = 20.0
 air_acceleration = 20.0
@@ -150,27 +179,26 @@ target_position = Vector3(0, 0, -100)
 
 [node name="AmmoBox" type="TextureRect" parent="Player/CanvasLayer" unique_id=1496435613]
 texture_filter = 1
-custom_minimum_size = Vector2(240, 72)
+custom_minimum_size = Vector2(300, 185)
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -72.0
-offset_right = 120.0
+offset_left = -150.0
+offset_top = -185.0
+offset_right = 150.0
 grow_horizontal = 2
 grow_vertical = 0
-texture = ExtResource("7_03owx")
+texture = SubResource("Atlas_box")
 expand_mode = 1
 
 [node name="Bullets" type="HBoxContainer" parent="Player/CanvasLayer/AmmoBox" unique_id=551288939]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 260.0
+offset_bottom = 160.0
 theme_override_constants/separation = 6
 alignment = 1
 
