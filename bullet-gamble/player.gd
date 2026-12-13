@@ -142,6 +142,8 @@ var health := 100
 var invincible_timer := 0.0
 var dead := false
 var damage_flash: ColorRect
+var slow_multiplier := 1.0
+var slow_timer := 0.0
 
 
 func shoot() -> void:
@@ -707,6 +709,11 @@ func heal(amount: int) -> void:
 	update_health_bar()
 
 
+func apply_slow(amount: float, duration: float) -> void:
+	slow_multiplier = minf(slow_multiplier, 1.0 - amount)
+	slow_timer = maxf(slow_timer, duration)
+
+
 func update_health_bar() -> void:
 	if health_bar == null:
 		return
@@ -775,6 +782,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	invincible_timer = maxf(invincible_timer - delta, 0.0)
+	slow_timer = maxf(slow_timer - delta, 0.0)
+	if slow_timer <= 0.0:
+		slow_multiplier = 1.0
 	if not dead and global_position.y < kill_height:
 		health = 0
 		update_health_bar()
@@ -886,10 +896,10 @@ func _physics_process(delta: float) -> void:
 		apply_ground_friction(delta, direction != Vector3.ZERO)
 
 		if direction != Vector3.ZERO:
-			accelerate_horizontal(direction, ground_acceleration, ground_speed, delta)
+			accelerate_horizontal(direction, ground_acceleration, ground_speed * slow_multiplier, delta)
 	else:
 		if direction != Vector3.ZERO:
-			accelerate_horizontal(direction, air_acceleration, air_max_speed, delta)
+			accelerate_horizontal(direction, air_acceleration, air_max_speed * slow_multiplier, delta)
 
 		var flat_velocity := Vector3(velocity.x, 0, velocity.z)
 		flat_velocity = flat_velocity.move_toward(

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://wisp.gd" id="1_wisp"]
+[ext_resource type="Texture2D" path="res://Asssets/crystal_wisp.png" id="2_wisp"]
+
+[sub_resource type="SphereShape3D" id="Sphere_wisp"]
+radius = 0.6
+
+[node name="Wisp" type="CharacterBody3D"]
+motion_mode = 1
+script = ExtResource("1_wisp")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.05
+billboard = 1
+shaded = false
+texture_filter = 0
+texture = ExtResource("2_wisp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Sphere_wisp")

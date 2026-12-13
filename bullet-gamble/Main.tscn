@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://tj3gs6lmw1co" path="res://map.tscn" id="14_c2ibq"]
 [ext_resource type="Texture2D" uid="uid://fe4dtsgr2njh" path="res://Asssets/health_under.png" id="20_hpu"]
 [ext_resource type="Texture2D" uid="uid://c1hfbxhq0bbi" path="res://Asssets/health_progress.png" id="21_hpp"]
+[ext_resource type="PackedScene" path="res://wisp.tscn" id="22_wisp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_glv2v"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -208,3 +209,12 @@ shape = SubResource("BoxShape3D_77to7")
 
 [node name="Node3D" parent="." unique_id=1473877519 instance=ExtResource("14_c2ibq")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -150, 99.52852, 48)
+
+[node name="Wisp" parent="." unique_id=814811737 instance=ExtResource("22_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 106, 310)
+
+[node name="Wisp2" parent="." unique_id=1832784666 instance=ExtResource("22_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 108, 300)
+
+[node name="Wisp3" parent="." unique_id=1254276543 instance=ExtResource("22_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 110, 280)
