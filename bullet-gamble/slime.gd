@@ -26,20 +26,19 @@ func _ready() -> void:
 		push_warning("Slime couldn't find a player in the 'player' group.")
 
 func _physics_process(delta: float) -> void:
+	if player == null or not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player")
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	if player:
 		face_player()
 
-		var distance := global_position.distance_to(player.global_position)
+		jump_timer -= delta
 
-		if distance <= detection_range:
-			jump_timer -= delta
-
-			if jump_timer <= 0.0 and is_on_floor():
-				hop_toward_player()
-				jump_timer = jump_interval
+		if jump_timer <= 0.0 and is_on_floor():
+			hop_toward_player()
+			jump_timer = jump_interval
 
 	move_and_slide()
 

@@ -36,8 +36,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if player == null:
-		return
+	if player == null or not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player")
+		if player == null:
+			return
 
 	var to_player := player.global_position - global_position
 	var dist := to_player.length()
@@ -46,17 +48,17 @@ func _physics_process(delta: float) -> void:
 
 	match state:
 		State.HOVER:
-			if dist > detection_range:
-				velocity = velocity.move_toward(Vector3.ZERO, 10.0 * delta)
-			else:
-				var flat := Vector3(to_player.x, 0, to_player.z)
-				var target := player.global_position - flat.normalized() * hover_distance
-				target.y = player.global_position.y + hover_height + sin(bob_time) * 0.5
-				var want := (target - global_position).limit_length(hover_speed)
-				velocity = velocity.move_toward(want, 12.0 * delta)
-				if timer <= 0.0:
-					state = State.WINDUP
-					timer = windup_time
+			var flat := Vector3(to_player.x, 0, to_player.z)
+			var target := player.global_position - flat.normalized() * hover_distance
+			target.y = player.global_position.y + hover_height + sin(bob_time) * 0.5
+			var speed := hover_speed
+			if dist > hover_distance * 2.0:
+				speed = hover_speed * 3.0
+			var want := (target - global_position).limit_length(speed)
+			velocity = velocity.move_toward(want, 12.0 * delta)
+			if timer <= 0.0 and dist < hover_distance * 2.0:
+				state = State.WINDUP
+				timer = windup_time
 		State.WINDUP:
 			velocity = velocity.move_toward(Vector3.ZERO, 30.0 * delta)
 			var pulse := 1.0 + absf(sin(timer * 30.0)) * 2.0

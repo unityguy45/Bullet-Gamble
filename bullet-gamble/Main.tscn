@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://fe4dtsgr2njh" path="res://Asssets/health_under.png" id="20_hpu"]
 [ext_resource type="Texture2D" uid="uid://c1hfbxhq0bbi" path="res://Asssets/health_progress.png" id="21_hpp"]
 [ext_resource type="PackedScene" path="res://wisp.tscn" id="22_wisp"]
-[ext_resource type="Texture2D" path="res://Asssets/crosshair.png" id="23_cross"]
+[ext_resource type="Texture2D" uid="uid://bcmrmddwgg0ot" path="res://Asssets/crosshair.png" id="23_cross"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_glv2v"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -141,8 +141,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.2921555, 0,
 transform = Transform3D(0.9999997, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999997, -0.10211325, -0.093785405, -0.018189639)
 
 [node name="RayCast3D" type="RayCast3D" parent="Player/neck" unique_id=395672903]
-transform = Transform3D(1, 0, 0, 0, -0.005128309, -0.9999868, 0, 0.9999868, -0.005128309, 0.79256517, -0.22265041, -0.96757233)
-target_position = Vector3(0, -3.82, 0)
+target_position = Vector3(0, 0, -100)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1251867903]
 
@@ -184,17 +183,18 @@ texture_under = ExtResource("20_hpu")
 texture_progress = ExtResource("21_hpp")
 texture_progress_offset = Vector2(15, 4)
 
-[node name="Crosshair" type="TextureRect" parent="Player/CanvasLayer"]
+[node name="Crosshair" type="TextureRect" parent="Player/CanvasLayer" unique_id=553165751]
+modulate = Color(1, 1, 1, 0.75)
 texture_filter = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -22.5
-offset_top = -22.5
-offset_right = 22.5
-offset_bottom = 22.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

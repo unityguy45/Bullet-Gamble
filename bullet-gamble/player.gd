@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+const EXPLOSION_TEXTURE = preload("res://Asssets/explosion_hit.png")
+
 const SPEED = 50.0
 const JUMP_VELOCITY = 20.0
 const MOUSE_SENS = 0.01
@@ -279,24 +281,19 @@ func explode(pos: Vector3) -> void:
 		var away := (global_position - pos).normalized()
 		velocity += away * explosion_force * (1.0 - self_dist / explosion_radius)
 
-	var blast := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.5
-	sphere.height = 1.0
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color("FF8A2B")
-	mat.emission_enabled = true
-	mat.emission = Color("FFC94A")
-	mat.emission_energy_multiplier = 4.0
-	sphere.material = mat
-	blast.mesh = sphere
+	var blast := Sprite3D.new()
+	blast.texture = EXPLOSION_TEXTURE
+	blast.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	blast.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	blast.shaded = false
+	blast.pixel_size = explosion_radius * 2.0 / 44.0
+	blast.modulate = Color(2, 2, 2, 1)
 	get_tree().current_scene.add_child(blast)
 	blast.global_position = pos
+	blast.scale = Vector3.ONE * 0.4
 	var tween := blast.create_tween().set_parallel(true)
-	tween.tween_property(blast, "scale", Vector3.ONE * explosion_radius * 2.0, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tween.tween_property(mat, "albedo_color:a", 0.0, 0.25)
+	tween.tween_property(blast, "scale", Vector3.ONE, 0.12).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(blast, "modulate:a", 0.0, 0.15)
 	tween.chain().tween_callback(blast.queue_free)
 
 
