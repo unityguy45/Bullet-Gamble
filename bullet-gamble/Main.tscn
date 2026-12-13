@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://enemy_spawner.gd" id="25_spawn"]
 [ext_resource type="PackedScene" path="res://ghost.tscn" id="26_ghost"]
 [ext_resource type="Script" path="res://game_timer.gd" id="27_timer"]
+[ext_resource type="PackedScene" path="res://pause_menu.tscn" id="28_pause"]
 
 [sub_resource type="AtlasTexture" id="Atlas_bullet"]
 atlas = ExtResource("4_lgr22")
@@ -253,6 +254,27 @@ text = "00:00.00"
 horizontal_alignment = 1
 script = ExtResource("27_timer")
 
+[node name="Hitmarker" type="TextureRect" parent="Player/CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+texture = ExtResource("23_cross")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1354837228]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -20.5, 26.5, 12.000001)
 use_collision = true
@@ -333,3 +355,5 @@ enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp
 
 [node name="Ghost" parent="." instance=ExtResource("26_ghost")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 106, 300)
+
+[node name="PauseMenu" parent="." instance=ExtResource("28_pause")]

@@ -3,27 +3,27 @@ extends Node3D
 @export var enemy_scenes: Array[PackedScene] = []
 @export var start_delay := 3.0
 @export var spawn_interval := 8.0
-@export var min_interval := 3.0
-@export var interval_decrease := 0.2
+@export var min_interval := 0.3
+@export var double_every := 10.0
 @export var max_enemies := 25
 @export var spawn_radius := 6.0
 @export var min_player_distance := 15.0
 
 var timer := 0.0
-var interval := 8.0
+var elapsed := 0.0
 
 
 func _ready() -> void:
-	interval = spawn_interval
 	timer = start_delay + randf() * spawn_interval
 
 
 func _process(delta: float) -> void:
+	elapsed += delta
 	timer -= delta
 	if timer <= 0.0:
 		try_spawn()
-		interval = maxf(min_interval, interval - interval_decrease)
-		timer = interval
+		var rate_multiplier := pow(2.0, elapsed / double_every)
+		timer = maxf(min_interval, spawn_interval / rate_multiplier)
 
 
 func try_spawn() -> void:

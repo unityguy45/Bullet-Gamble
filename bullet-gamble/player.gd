@@ -15,6 +15,7 @@ const MOUSE_SENS = 0.01
 @onready var bullet_row: HBoxContainer = $CanvasLayer/AmmoBox/Bullets
 @onready var stamina_bar: Range = get_node_or_null("CanvasLayer/Stamina")
 @onready var health_bar: Range = get_node_or_null("CanvasLayer/HealthBar")
+@onready var hitmarker: Control = get_node_or_null("CanvasLayer/Hitmarker")
 
 @export var max_health := 100
 @export var invincible_time := 0.6
@@ -144,6 +145,7 @@ var health := 100
 var invincible_timer := 0.0
 var dead := false
 var damage_flash: ColorRect
+var hitmarker_tween: Tween
 var slow_multiplier := 1.0
 var slow_timer := 0.0
 
@@ -260,6 +262,20 @@ func spawn_laser(start: Vector3, end: Vector3, color: Color, width_scale: float)
 func damage_target(target: Node, amount: int) -> void:
 	if target and target.has_method("take_damage"):
 		target.take_damage(amount)
+		var killed: bool = "health" in target and int(target.get("health")) <= 0
+		show_hitmarker(killed)
+
+
+func show_hitmarker(killed: bool) -> void:
+	if hitmarker == null:
+		return
+	if hitmarker_tween:
+		hitmarker_tween.kill()
+	hitmarker.modulate = Color(1, 0.3, 0.3, 1) if killed else Color(1, 1, 1, 1)
+	hitmarker.scale = Vector2.ONE * (1.7 if killed else 1.35)
+	hitmarker_tween = create_tween().set_parallel(true)
+	hitmarker_tween.tween_property(hitmarker, "scale", Vector2.ONE, 0.1)
+	hitmarker_tween.tween_property(hitmarker, "modulate:a", 0.0, 0.22).set_delay(0.08 if not killed else 0.18)
 
 
 func explode(pos: Vector3) -> void:
