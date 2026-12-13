@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://slime.tscn" id="24_slime"]
 [ext_resource type="Script" path="res://enemy_spawner.gd" id="25_spawn"]
 [ext_resource type="PackedScene" path="res://ghost.tscn" id="26_ghost"]
+[ext_resource type="Script" path="res://game_timer.gd" id="27_timer"]
 
 [sub_resource type="AtlasTexture" id="Atlas_bullet"]
 atlas = ExtResource("4_lgr22")
@@ -232,6 +233,24 @@ mouse_filter = 2
 texture = ExtResource("23_cross")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Timer" type="Label" parent="Player/CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 76.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.835, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.125, 0.2, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = "00:00.00"
+horizontal_alignment = 1
+script = ExtResource("27_timer")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1354837228]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -20.5, 26.5, 12.000001)
