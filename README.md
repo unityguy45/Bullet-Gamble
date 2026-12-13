@@ -27,7 +27,7 @@ Time Slow Down by PatrickLieberkind
 Retro game heal sound by lulyc
 Revolver Chamber Spin (Ratchet Sound) by jhka
 Hitmarker Sound Effect by User391915396
-Not all sound effects where used
+Not all sound effects where used coudnt add music :(
 and heres how to run
 Download Godot 4.8 from https://godotengine.org/download (the standard version, not .NET).
 Clone or download this repository:
