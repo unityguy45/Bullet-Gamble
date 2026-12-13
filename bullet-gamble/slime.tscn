@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b4hphxp6uad8i" path="res://slime.gd" id="1_slime"]
+[ext_resource type="Texture2D" uid="uid://hdb8g8x065w1" path="res://Asssets/slime.png" id="2_slime"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a"]
+atlas = ExtResource("2_slime")
+region = Rect2(0, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b"]
+atlas = ExtResource("2_slime")
+region = Rect2(64, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c"]
+atlas = ExtResource("2_slime")
+region = Rect2(128, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d"]
+atlas = ExtResource("2_slime")
+region = Rect2(192, 32, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slime"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slime"]
+size = Vector3(2.32753, 1.1983643, 0.85546875)
+
+[node name="Slime" type="CharacterBody3D"]
+script = ExtResource("1_slime")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(4.7054005, 0, 0, 0, 4.7054005, 0, 0, 0, 4.7054005, 2.925983, 0.67656076, 0)
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_slime")
+autoplay = "default"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8259354, 0.3580122, 0.022462845)
+shape = SubResource("BoxShape3D_slime")

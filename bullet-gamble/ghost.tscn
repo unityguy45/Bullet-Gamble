@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ghost.gd" id="1_ghost"]
+[ext_resource type="Texture2D" path="res://Asssets/ghost.png" id="2_ghost"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule_ghost"]
+radius = 0.8
+height = 2.4
+
+[node name="Ghost" type="CharacterBody3D"]
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_ghost")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.06
+billboard = 2
+shaded = false
+alpha_cut = 0
+texture_filter = 0
+texture = ExtResource("2_ghost")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Capsule_ghost")

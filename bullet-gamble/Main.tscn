@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://c1hfbxhq0bbi" path="res://Asssets/health_progress.png" id="21_hpp"]
 [ext_resource type="PackedScene" path="res://wisp.tscn" id="22_wisp"]
 [ext_resource type="Texture2D" uid="uid://bcmrmddwgg0ot" path="res://Asssets/crosshair.png" id="23_cross"]
+[ext_resource type="PackedScene" path="res://slime.tscn" id="24_slime"]
+[ext_resource type="Script" path="res://enemy_spawner.gd" id="25_spawn"]
+[ext_resource type="PackedScene" path="res://ghost.tscn" id="26_ghost"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_glv2v"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -237,3 +240,48 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 108, 300)
 
 [node name="Wisp3" parent="." unique_id=1254276543 instance=ExtResource("22_wisp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 110, 280)
+
+[node name="Spawners" type="Node3D" parent="."]
+
+[node name="Spawner" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -280, 103, 45)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner2" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 225, 103, 45)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner3" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -280, 103, 385)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner4" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 225, 103, 385)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner5" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 103, 35)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner6" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -290, 103, 215)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner7" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235, 103, 215)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Spawner8" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 103, 395)
+script = ExtResource("25_spawn")
+enemy_scenes = Array[PackedScene]([ExtResource("24_slime"), ExtResource("22_wisp"), ExtResource("26_ghost")])
+
+[node name="Ghost" parent="." instance=ExtResource("26_ghost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 106, 300)

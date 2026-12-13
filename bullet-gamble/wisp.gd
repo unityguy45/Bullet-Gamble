@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var max_health := 25
+@export var max_health := 10
 @export var hover_speed := 4.0
 @export var hover_distance := 10.0
 @export var hover_height := 2.0
@@ -20,7 +20,7 @@ enum State { HOVER, WINDUP, CHARGE, RECOVER }
 
 var state := State.HOVER
 var player: Node3D
-var health := 25
+var health := 10
 var timer := 0.0
 var charge_dir := Vector3.ZERO
 var bob_time := 0.0
