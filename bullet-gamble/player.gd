@@ -2,7 +2,6 @@ extends CharacterBody3D
 
 const EXPLOSION_TEXTURE = preload("res://Asssets/explosion_hit.png")
 const HEART_PICKUP = preload("res://heart_pickup.tscn")
-const GUNSHOT_SOUND = preload("res://Asssets/gunshot.mp3")
 const COCK_SOUND = preload("res://Asssets/revolver_cock.wav")
 
 const SPEED = 50.0
@@ -149,10 +148,8 @@ var invincible_timer := 0.0
 var dead := false
 var damage_flash: ColorRect
 var hitmarker_tween: Tween
-var shot_player: AudioStreamPlayer
 var cock_player: AudioStreamPlayer
 
-@export var gunshot_volume := -4.0
 @export var cock_volume := 0.0
 
 @export var heart_drop_chance := 0.05
@@ -198,8 +195,6 @@ func shoot() -> void:
 			velocity.y = maxf(velocity.y, 0.0) + launch_force * power
 
 	recoil = 1.0
-	shot_player.pitch_scale = randf_range(0.92, 1.08)
-	shot_player.play()
 	muzzle_flash(start)
 
 	match type:
@@ -218,7 +213,6 @@ func shoot() -> void:
 		BulletType.CURSED:
 			if randf() < cursed_misfire_chance:
 				recoil = 2.0
-				shot_player.stop()
 				cock_player.play()
 				spin_angle = 0.0
 				var jam := create_tween()
@@ -829,11 +823,6 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	Engine.time_scale = 1.0
-	shot_player = AudioStreamPlayer.new()
-	shot_player.stream = GUNSHOT_SOUND
-	shot_player.volume_db = gunshot_volume
-	shot_player.max_polyphony = 6
-	add_child(shot_player)
 	cock_player = AudioStreamPlayer.new()
 	cock_player.stream = COCK_SOUND
 	cock_player.volume_db = cock_volume
