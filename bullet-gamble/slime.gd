@@ -5,6 +5,9 @@ extends CharacterBody3D
 @export var jump_interval := 1.2
 @export var detection_range := 20.0
 @export var max_health := 30
+@export var contact_damage := 10
+@export var contact_range := 2.5
+@export var contact_cooldown := 0.8
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
 
@@ -12,6 +15,7 @@ extends CharacterBody3D
 var player: Node3D
 var jump_timer := 0.0
 var health := 30
+var contact_timer := 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -38,6 +42,12 @@ func _physics_process(delta: float) -> void:
 				jump_timer = jump_interval
 
 	move_and_slide()
+
+	contact_timer = maxf(contact_timer - delta, 0.0)
+	if player and contact_timer <= 0.0 and player.has_method("take_damage"):
+		if global_position.distance_to(player.global_position) < contact_range:
+			player.take_damage(contact_damage, global_position)
+			contact_timer = contact_cooldown
 
 func face_player() -> void:
 	var direction := player.global_position - sprite.global_position

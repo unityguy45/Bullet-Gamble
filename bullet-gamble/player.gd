@@ -12,6 +12,12 @@ const MOUSE_SENS = 0.01
 @onready var spin_point: Node3D = get_node_or_null("neck/Gun/SpinPoint")
 @onready var bullet_row: HBoxContainer = $CanvasLayer/AmmoBox/Bullets
 @onready var stamina_bar: Range = get_node_or_null("CanvasLayer/Stamina")
+@onready var health_bar: Range = get_node_or_null("CanvasLayer/HealthBar")
+
+@export var max_health := 100
+@export var invincible_time := 0.6
+@export var knockback_force := 8.0
+@export var kill_height := 0.0
 
 @export var bullet_texture: Texture2D
 @export var laser_width := 0.08
@@ -131,6 +137,11 @@ var last_wall_normal := Vector3.ZERO
 var wall_side := 0.0
 
 var jump_buffer_timer := 0.0
+
+var health := 100
+var invincible_timer := 0.0
+var dead := false
+var damage_flash: ColorRect
 
 
 func shoot() -> void:
@@ -661,7 +672,71 @@ func _input(event: InputEvent) -> void:
 		neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
 
 
+func take_damage(amount: int, from_pos: Vector3 = Vector3.INF) -> void:
+	if dead or invincible_timer > 0.0:
+		return
+	health = maxi(health - amount, 0)
+	invincible_timer = invincible_time
+	update_health_bar()
+
+	if damage_flash:
+		damage_flash.color.a = 0.35
+		var flash_tween := create_tween()
+		flash_tween.tween_property(damage_flash, "color:a", 0.0, 0.3)
+
+	if from_pos != Vector3.INF:
+		var push := global_position - from_pos
+		push.y = 0.0
+		velocity += push.normalized() * knockback_force + Vector3.UP * knockback_force * 0.4
+
+	if cam:
+		var shake := create_tween()
+		shake.tween_property(cam, "h_offset", randf_range(-0.08, 0.08), 0.04)
+		shake.tween_property(cam, "v_offset", randf_range(-0.08, 0.08), 0.04)
+		shake.tween_property(cam, "h_offset", 0.0, 0.06)
+		shake.parallel().tween_property(cam, "v_offset", 0.0, 0.06)
+
+	if health <= 0:
+		die()
+
+
+func heal(amount: int) -> void:
+	if dead:
+		return
+	health = mini(health + amount, max_health)
+	update_health_bar()
+
+
+func update_health_bar() -> void:
+	if health_bar == null:
+		return
+	var bar_tween := create_tween()
+	bar_tween.tween_property(health_bar, "value", float(health), 0.15)
+
+
+func die() -> void:
+	dead = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if damage_flash:
+		damage_flash.color = Color(0.4, 0.0, 0.0, 0.6)
+	await get_tree().create_timer(1.0).timeout
+	get_tree().reload_current_scene()
+
+
 func _ready() -> void:
+	health = max_health
+	if health_bar:
+		health_bar.max_value = max_health
+		health_bar.value = max_health
+	var layer := get_node_or_null("CanvasLayer")
+	if layer:
+		damage_flash = ColorRect.new()
+		damage_flash.color = Color(0.85, 0.1, 0.1, 0.0)
+		damage_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		damage_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(damage_flash)
+		layer.move_child(damage_flash, 0)
+
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -699,6 +774,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	invincible_timer = maxf(invincible_timer - delta, 0.0)
+	if not dead and global_position.y < kill_height:
+		health = 0
+		update_health_bar()
+		die()
 	stamina = minf(stamina + stamina_regen * delta, max_stamina)
 
 	if is_on_floor() and dash_charges < max_dashes:
@@ -746,6 +826,8 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		return
 	if Input.is_action_just_pressed("shoot") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		shoot()
 
