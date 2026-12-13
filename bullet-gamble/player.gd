@@ -2,6 +2,11 @@ extends CharacterBody3D
 
 const EXPLOSION_TEXTURE = preload("res://Asssets/explosion_hit.png")
 const HEART_PICKUP = preload("res://heart_pickup.tscn")
+const SFX_SHOOT = preload("res://Asssets/sfx/shoot.wav")
+const SFX_RELOAD = preload("res://Asssets/sfx/reload_spin.wav")
+const SFX_HIT = preload("res://Asssets/sfx/hitmarker.wav")
+const SFX_HEAL = preload("res://Asssets/sfx/heal.wav")
+const SFX_BULLET_TIME = preload("res://Asssets/sfx/bullet_time.wav")
 
 const SPEED = 50.0
 const JUMP_VELOCITY = 20.0
@@ -19,6 +24,14 @@ const MOUSE_SENS = 0.01
 @onready var hitmarker: Control = get_node_or_null("CanvasLayer/Hitmarker")
 
 @export var max_health := 100
+@export var sfx_volume_db := -18.0
+@export var shoot_volume_db := -4.0
+@export var reload_volume_db := -6.0
+@export var hit_volume_db := -8.0
+@export var heal_volume_db := -6.0
+@export var bullet_time_volume_db := -4.0
+
+var sfx_players := {}
 @export var invincible_time := 0.6
 @export var knockback_force := 8.0
 @export var kill_height := 0.0
@@ -193,6 +206,7 @@ func shoot() -> void:
 
 	recoil = 1.0
 	muzzle_flash(start)
+	play_sfx("shoot", randf_range(0.95, 1.05))
 
 	match type:
 		BulletType.NORMAL:
@@ -289,6 +303,7 @@ func drop_heart(pos: Vector3) -> void:
 
 
 func show_hitmarker(killed: bool) -> void:
+	play_sfx("hit", 0.8 if killed else 1.0)
 	if hitmarker == null:
 		return
 	if hitmarker_tween:
@@ -463,6 +478,7 @@ func reload() -> void:
 		return
 
 	reloading = true
+	play_sfx("reload", reload_spin_pitch())
 
 	spin_angle = 0.0
 	var spin := create_tween().set_ignore_time_scale(true)
@@ -506,6 +522,7 @@ func start_bullet_time(duration: float) -> void:
 	bullet_time_left = maxf(bullet_time_left, duration)
 	if in_bullet_time:
 		return
+	play_sfx("bullet_time")
 	in_bullet_time = true
 	fade_bullet_time(bullet_time_scale, 1.0)
 
@@ -788,6 +805,7 @@ func heal(amount: int) -> void:
 		return
 	health = mini(health + amount, max_health)
 	update_health_bar()
+	play_sfx("heal")
 
 
 func apply_slow(amount: float, duration: float) -> void:
@@ -816,8 +834,38 @@ func _exit_tree() -> void:
 	Engine.time_scale = 1.0
 
 
+func setup_sfx() -> void:
+	var list := {
+		"shoot": [SFX_SHOOT, shoot_volume_db, 3],
+		"reload": [SFX_RELOAD, reload_volume_db, 1],
+		"hit": [SFX_HIT, hit_volume_db, 1],
+		"heal": [SFX_HEAL, heal_volume_db, 1],
+		"bullet_time": [SFX_BULLET_TIME, bullet_time_volume_db, 1],
+	}
+	for key in list:
+		var p := AudioStreamPlayer.new()
+		p.stream = list[key][0]
+		p.volume_db = sfx_volume_db + list[key][1]
+		p.max_polyphony = list[key][2]
+		add_child(p)
+		sfx_players[key] = p
+
+
+func play_sfx(key: String, pitch := 1.0) -> void:
+	var p: AudioStreamPlayer = sfx_players.get(key)
+	if p == null:
+		return
+	p.pitch_scale = pitch
+	p.play()
+
+
+func reload_spin_pitch() -> float:
+	return clampf(0.85 / reload_time, 0.8, 1.4)
+
+
 func _ready() -> void:
 	Engine.time_scale = 1.0
+	setup_sfx()
 	health = max_health
 	if health_bar:
 		health_bar.max_value = max_health
