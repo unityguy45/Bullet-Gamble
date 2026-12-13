@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b625wf5nco34x" path="res://Asssets/IMG_2020.png" id="1_c7s6e"]
 [ext_resource type="Texture2D" uid="uid://d4epi4yn8ksh6" path="res://Asssets/IMG_2021.png" id="2_wijl4"]
+[ext_resource type="Texture2D" path="res://Asssets/tree.png" id="3_tree"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_Stone"]
 albedo_texture = ExtResource("1_c7s6e")
@@ -17,6 +18,10 @@ texture_filter = 0
 uv1_scale = Vector3(0.03, 0.03, 0.03)
 uv1_triplanar = true
 uv1_world_triplanar = true
+
+[sub_resource type="CylinderShape3D" id="Trunk_shape"]
+height = 8.0
+radius = 1.2
 
 [node name="Node3D" type="Node3D" unique_id=1473877519]
 
@@ -481,3 +486,755 @@ transform = Transform3D(0.86603, 0.00000, -0.50000, 0.00000, 1.00000, 0.00000, 0
 use_collision = true
 size = Vector3(22.000, 2.000, 10.000)
 material = SubResource("Mat_Stone")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178.70, 0, 27.02)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.00, 0)
+pixel_size = 0.189
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.60, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree2" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.87, 0, 20.75)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.35, 0)
+pixel_size = 0.199
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.81, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree3" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.19, 0, 42.89)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.20, 0)
+pixel_size = 0.195
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.72, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree4" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.43, 0, 22.27)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.41, 0)
+pixel_size = 0.264
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.05, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree5" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.94, 0, 395.12)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.38, 0)
+pixel_size = 0.232
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.43, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree6" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -201.00, 0, 436.77)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.85, 0)
+pixel_size = 0.247
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.71, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree7" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.14, 0, 434.62)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.13, 0)
+pixel_size = 0.256
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.88, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree8" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -205.44, 0, 444.89)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.41, 0)
+pixel_size = 0.202
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree9" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195.57, 0, 411.57)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.61, 0)
+pixel_size = 0.271
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.17, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree10" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 479.36, 0, 43.94)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.03, 0)
+pixel_size = 0.221
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.22, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree11" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 501.70, 0, 15.25)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.24, 0)
+pixel_size = 0.228
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.34, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree12" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 484.58, 0, 9.05)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.32, 0)
+pixel_size = 0.230
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.39, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree13" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 519.86, 0, 460.06)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.90, 0)
+pixel_size = 0.248
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.74, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree14" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 514.77, 0, 441.94)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.10, 0)
+pixel_size = 0.255
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.86, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree15" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 489.99, 0, 455.07)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.49, 0)
+pixel_size = 0.204
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.90, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree16" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.98, 0, 462.16)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.27, 0)
+pixel_size = 0.260
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.96, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree17" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.49, 0, 429.75)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.15, 0)
+pixel_size = 0.225
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.29, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree18" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.06, 0, 428.97)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.65, 0)
+pixel_size = 0.209
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.99, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree19" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.08, 0, 451.90)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.37, 0)
+pixel_size = 0.263
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.02, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree20" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.32, 0, 447.24)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.39, 0)
+pixel_size = 0.264
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.03, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree21" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 283.76, 0, 432.57)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.35, 0)
+pixel_size = 0.263
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.01, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree22" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.49, 0, 456.41)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.86, 0)
+pixel_size = 0.215
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.11, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree23" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273.59, 0, 435.20)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.51, 0)
+pixel_size = 0.267
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.11, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree24" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.13, 0, 445.28)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.12, 0)
+pixel_size = 0.255
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.87, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree25" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.39, 0, 443.63)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.67, 0)
+pixel_size = 0.272
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.20, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree26" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 431.91, 0, 193.43)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.06, 0)
+pixel_size = 0.253
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.84, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree27" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 414.22, 0, 202.36)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.75, 0)
+pixel_size = 0.275
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.25, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree28" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 396.75, 0, 179.79)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.29, 0)
+pixel_size = 0.229
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.37, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree29" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 444.47, 0, 160.89)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.05, 0)
+pixel_size = 0.253
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.83, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree30" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.74, 0, 149.41)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.14, 0)
+pixel_size = 0.256
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.88, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree31" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.20, 0, 138.58)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.42, 0)
+pixel_size = 0.233
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.45, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree32" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.40, 0, 119.76)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.36, 0)
+pixel_size = 0.231
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.42, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree33" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.09, 0, 119.59)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.07, 0)
+pixel_size = 0.222
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.24, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree34" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.82, 0, 160.76)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.38, 0)
+pixel_size = 0.263
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.03, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree35" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.78, 0, 98.11)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.01, 0)
+pixel_size = 0.220
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.21, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree36" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.07, 0, 133.03)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.04, 0)
+pixel_size = 0.253
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.82, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree37" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.80, 0, 96.34)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.52, 0)
+pixel_size = 0.236
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.51, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree38" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.41, 0, 99.41)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.93, 0)
+pixel_size = 0.249
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.76, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree39" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360.67, 0, 34.51)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree39"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.82, 0)
+pixel_size = 0.214
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree39"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree40" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378.80, 0, 59.19)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree40"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.17, 0)
+pixel_size = 0.194
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree40"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.70, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree41" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 393.60, 0, 19.30)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.84, 0)
+pixel_size = 0.246
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.70, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree42" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.21, 0, 16.25)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree42"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.36, 0)
+pixel_size = 0.200
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree42"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.81, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree43" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -191.48, 0, 333.48)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree43"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.96, 0)
+pixel_size = 0.219
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree43"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.17, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree44" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.65, 0, 323.83)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree44"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.14, 0)
+pixel_size = 0.256
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree44"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.88, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree45" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188.39, 0, 315.87)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree45"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.09, 0)
+pixel_size = 0.191
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree45"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree46" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288.39, 0, 256.96)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree46"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.50, 0)
+pixel_size = 0.267
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree46"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.10, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree47" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280.15, 0, 246.09)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.60, 0)
+pixel_size = 0.239
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.56, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree48" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 289.75, 0, 228.81)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree48"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.52, 0)
+pixel_size = 0.236
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree48"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.51, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree49" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 297.69, 0, 224.46)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree49"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.85, 0)
+pixel_size = 0.247
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree49"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.71, 0)
+shape = SubResource("Trunk_shape")
+
+[node name="Tree50" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304.59, 0, 218.54)
+
+[node name="Sprite3D" type="Sprite3D" parent="Trees/Tree50"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.11, 0)
+pixel_size = 0.192
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_tree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree50"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.67, 0)
+shape = SubResource("Trunk_shape")
